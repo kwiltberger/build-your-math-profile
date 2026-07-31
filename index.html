@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Build Your Math Profile</title>
+
+    <style>
+        :root {
+            --navy: #0f2d44;
+            --blue: #2f80a8;
+            --light-blue: #f0f7fb;
+            --green: #2e8b57;
+            --light-green: #eefaf1;
+            --yellow: #f2b705;
+            --light-yellow: #fff8e6;
+            --purple: #7253a6;
+            --light-purple: #f4f0fb;
+            --red: #b42318;
+            --light-red: #fff1f0;
+            --text: #1f2933;
+            --muted: #5f6c76;
+            --border: #d6e6ef;
+            --white: #ffffff;
+            --page-bg: #dceaf2;
+            --profile-accent: #2f80a8;
+            --profile-light: #f0f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--page-bg);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 4px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .app {
+            width: min(1180px, 100%);
+            min-height: 100vh;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 0 35px rgba(15, 45, 68, 0.18);
+        }
+
+        .hero {
+            padding: 50px 28px;
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 9px 17px;
+            background: var(--yellow);
+            color: var(--navy);
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0 0 16px;
+            color: var(--white);
+            font-size: clamp(2.4rem, 6vw, 4.8rem);
+            line-height: 1.05;
+        }
+
+        .hero p {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+            line-height: 1.5;
+        }
+
+        .content {
+            padding: 34px 24px 60px;
+        }
+
+        .overview {
+            max-width: 1040px;
+            margin: 0 auto 30px;
+            padding: 28px;
+            background: var(--light-blue);
+            border-left: 9px solid var(--blue);
+            border-radius: 16px;
+        }
+
+        .overview h2 {
+            margin-top: 0;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .overview-card {
+            padding: 18px;
+            background: var(--white);
+            border: 2px solid var(--blue);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .overview-card strong {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--navy);
+        }
+
+        .privacy-note {
+            max-width: 1040px;
+            margin: 0 auto 30px;
+            padding: 22px;
+            background: var(--light-yellow);
+            border-left: 8px solid var(--yellow);
+            border-radius: 12px;
+        }
+
+        .workspace {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .builder-panel,
+        .preview-panel {
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            background: var(--white);
+        }
+
+        .builder-panel {
+            padding: 28px;
+        }
+
+        .preview-panel {
+            position: sticky;
+            top: 18px;
+            overflow: hidden;
+        }
+
+        .panel-heading {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+        }
+
+        .panel-intro {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+            padding-bottom: 26px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: var(--blue);
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-section h3 {
+            margin: 0 0 18px;
+            color: var(--navy);
+            font-size: 1.45rem;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .field-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-group label,
+        .group-label {
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        .field-help {
+            margin: -2px 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 2px solid #9fb9c9;
+            border-radius: 9px;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        input[type="text"],
+        select {
+            min-height: 48px;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .choice-option {
+            position: relative;
+        }
+
+        .choice-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .choice-label {
+            min-height: 84px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 8px;
+            background: var(--light-blue);
+            border: 3px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .choice-label:hover {
+            border-color: var(--blue);
+        }
+
+        .choice-option input:checked + .choice-label {
+            background: #e2f2fa;
+            border-color: var(--blue);
+        }
+
+        .choice-option input:focus-visible + .choice-label {
+            outline: 4px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .choice-emoji {
+            font-size: 2rem;
+        }
+
+        .choice-text {
+            color: var(--navy);
+            font-size: 0.9rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .theme-option {
+            position: relative;
+        }
+
+        .theme-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .theme-label {
+            display: block;
+            padding: 14px;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .theme-label.blue {
+            background: var(--light-blue);
+            color: var(--navy);
+        }
+
+        .theme-label.green {
+            background: var(--light-green);
+            color: #176b3a;
+        }
+
+        .theme-label.purple {
+            background: var(--light-purple);
+            color: #4d3478;
+        }
+
+        .theme-option input:checked + .theme-label {
+            border-color: var(--navy);
+        }
+
+        .theme-option input:focus-visible + .theme-label {
+            outline: 4px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .confidence-scale {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .confidence-option {
+            position: relative;
+        }
+
+        .confidence-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .confidence-label {
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .confidence-label.level-1 {
+            background: var(--light-red);
+        }
+
+        .confidence-label.level-2 {
+            background: var(--light-yellow);
+        }
+
+        .confidence-label.level-3 {
+            background: var(--light-blue);
+        }
+
+        .confidence-label.level-4 {
+            background: var(--light-green);
+        }
+
+        .confidence-option input:checked + .confidence-label {
+            border-color: var(--navy);
+        }
+
+        .confidence-option input:focus-visible + .confidence-label {
+            outline: 4px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .confidence-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .confidence-text {
+            color: var(--navy);
+            font-size: 0.92rem;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+
+        .support-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .support-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px;
+            background: var(--light-green);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .support-option:hover {
+            border-color: var(--green);
+        }
+
+        .support-option:has(input:checked) {
+            border-color: var(--green);
+            background: #e0f4e6;
+        }
+
+        .support-option input {
+            width: 20px;
+            height: 20px;
+            flex: 0 0 auto;
+            margin-top: 1px;
+            accent-color: var(--green);
+        }
+
+        .character-count {
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        .builder-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .primary-button,
+        .secondary-button,
+        .print-button {
+            min-height: 48px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .primary-button {
+            border: 2px solid var(--navy);
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .secondary-button {
+            border: 2px solid var(--navy);
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .print-button {
+            border: 2px solid var(--green);
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .primary-button:hover,
+        .secondary-button:hover,
+        .print-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .form-message {
+            min-height: 28px;
+            margin: 16px 0 0;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .form-message.error {
+            color: var(--red);
+        }
+
+        .form-message.success {
+            color: var(--green);
+        }
+
+        .preview-heading {
+            padding: 18px 20px;
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .preview-heading h2 {
+            margin: 0;
+            color: var(--white);
+            font-size: 1.35rem;
+        }
+
+        .profile-card {
+            margin: 20px;
+            overflow: hidden;
+            background: var(--white);
+            border: 6px solid var(--profile-accent);
+            border-radius: 22px;
+            box-shadow: 0 12px 25px rgba(15, 45, 68, 0.12);
+        }
+
+        .profile-card-header {
+            padding: 28px 22px;
+            background: var(--profile-accent);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            background: var(--white);
+            border-radius: 50%;
+            font-size: 3.8rem;
+            box-shadow: 0 5px 12px rgba(15, 45, 68, 0.18);
+        }
+
+        .profile-name {
+            margin: 0 0 7px;
+            color: var(--white);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.1;
+        }
+
+        .profile-course {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .profile-card-body {
+            padding: 22px;
+            background: var(--profile-light);
+        }
+
+        .profile-character {
+            margin-bottom: 18px;
+            padding: 14px;
+            background: var(--white);
+            border-left: 7px solid var(--profile-accent);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-character strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--navy);
+        }
+
+        .profile-section {
+            margin-bottom: 17px;
+            padding: 15px;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .profile-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-section h3 {
+            margin: 0 0 7px;
+            color: var(--navy);
+            font-size: 1rem;
+        }
+
+        .profile-section p {
+            margin: 0;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .profile-tag {
+            padding: 7px 10px;
+            background: var(--profile-light);
+            border: 2px solid var(--profile-accent);
+            border-radius: 999px;
+            color: var(--navy);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .confidence-meter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .confidence-block {
+            height: 16px;
+            background: #d9e3e8;
+            border-radius: 4px;
+        }
+
+        .confidence-block.active {
+            background: var(--profile-accent);
+        }
+
+        .preview-actions {
+            padding: 18px 20px 22px;
+            background: var(--light-green);
+            border-top: 2px solid var(--green);
+            text-align: center;
+        }
+
+        .preview-actions p {
+            margin-top: 0;
+            line-height: 1.45;
+        }
+
+        .completion-banner {
+            display: none;
+            max-width: 1040px;
+            margin: 30px auto 0;
+            padding: 26px;
+            background: var(--light-green);
+            border: 4px solid var(--green);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .completion-banner.visible {
+            display: block;
+        }
+
+        .completion-banner h2 {
+            margin: 0 0 12px;
+            color: var(--navy);
+        }
+
+        .completion-code {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: var(--white);
+            border: 2px dashed var(--green);
+            border-radius: 8px;
+            color: var(--navy);
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .canvas-reminder {
+            max-width: 1040px;
+            margin: 28px auto 0;
+            padding: 24px;
+            background: var(--light-yellow);
+            border-left: 8px solid var(--yellow);
+            border-radius: 12px;
+        }
+
+        .canvas-reminder h2 {
+            margin-top: 0;
+            color: var(--navy);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .content {
+                padding: 26px 14px 50px;
+            }
+
+            .overview-grid,
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .choice-grid,
+            .confidence-scale {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .builder-panel {
+                padding: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .primary-button:hover,
+            .secondary-button:hover,
+            .print-button:hover {
+                transform: none;
+            }
+        }
+
+        @media print {
+            @page {
+                size: portrait;
+                margin: 0.45in;
+            }
+
+            body {
+                background: var(--white);
+            }
+
+            .hero,
+            .overview,
+            .privacy-note,
+            .builder-panel,
+            .preview-heading,
+            .preview-actions,
+            .completion-banner,
+            .canvas-reminder {
+                display: none !important;
+            }
+
+            .app,
+            .content,
+            .workspace,
+            .preview-panel {
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                display: block;
+                border: 0;
+                box-shadow: none;
+            }
+
+            .profile-card {
+                width: 7.2in;
+                min-height: 9.5in;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                break-inside: avoid;
+                box-shadow: none;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .profile-card-body {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <header class="hero">
+            <span class="hero-badge">
+                Introduction Week Activity
+            </span>
+
+            <h1 id="pageTitle">
+                Build Your Math Profile
+            </h1>
+
+            <p>
+                Create a personalized profile card that helps your teacher
+                learn about your interests, goals, confidence, and learning preferences.
+            </p>
+        </header>
+
+        <div class="content">
+            <section class="overview">
+                <h2>How This Activity Works</h2>
+
+                <p>
+                    Complete the profile builder, review your live preview,
+                    and generate your finished Math Student Profile Card.
+                </p>
+
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <strong>1. Personalize</strong>
+                        Choose an avatar, theme, interests, and math character.
+                    </div>
+
+                    <div class="overview-card">
+                        <strong>2. Reflect</strong>
+                        Share your goals, confidence, and learning preferences.
+                    </div>
+
+                    <div class="overview-card">
+                        <strong>3. Submit</strong>
+                        Print or save your completed card and upload it to Canvas.
+                    </div>
+                </div>
+            </section>
+
+            <section class="privacy-note">
+                <strong>Privacy reminder:</strong>
+                Share only information that is appropriate for a school activity.
+                Do not include private medical, family, legal, financial, or password information.
+                Use an approved private communication method for sensitive concerns.
+            </section>
+
+            <div class="workspace">
+                <form
+                    class="builder-panel"
+                    id="profileForm"
+                    novalidate
+                >
+                    <h2 class="panel-heading">
+                        Profile Builder
+                    </h2>
+
+                    <p class="panel-intro">
+                        Required questions are marked with an asterisk.
+                        Your profile preview updates as you type.
+                    </p>
+
+                    <section class="form-section">
+                        <span class="section-label">
+                            Step 1
+                        </span>
+
+                        <h3>Your Profile Basics</h3>
+
+                        <div class="field-grid">
+                            <div class="field-group">
+                                <label for="studentName">
+                                    Preferred name *
+                                </label>
+
+                                <input
+                                    id="studentName"
+                                    name="studentName"
+                                    type="text"
+                                    maxlength="50"
+                                    autocomplete="name"
+                                    placeholder="Name you want your teacher to use"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field-group">
+                                <label for="courseSelect">
+                                    Course *
+                                </label>
+
+                                <select
+                                    id="courseSelect"
+                                    name="courseSelect"
+                                    required
+                                >
+                                    <option value="">
+                                        Select your course
+                                    </option>
+
+                                    <option value="Algebra 1">
+                                        Algebra 1
+                                    </option>
+
+                                    <option value="Geometry">
+                                        Geometry
+                                    </option>
+
+                                    <option value="Algebra 2">
+                                        Algebra 2
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <span class="group-label">
+                                Choose an avatar *
+                            </span>
+
+                            <div class="choice-grid">
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🦉"
+                                        required
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🦉</span>
+                                        <span class="choice-text">Wise Owl</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🦊"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🦊</span>
+                                        <span class="choice-text">Clever Fox</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🐢"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🐢</span>
+                                        <span class="choice-text">Steady Turtle</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🐬"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🐬</span>
+                                        <span class="choice-text">Curious Dolphin</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🦁"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🦁</span>
+                                        <span class="choice-text">Brave Lion</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🐙"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🐙</span>
+                                        <span class="choice-text">Creative Octopus</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🐼"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🐼</span>
+                                        <span class="choice-text">Calm Panda</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="avatar"
+                                        value="🚀"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🚀</span>
+                                        <span class="choice-text">Goal Launcher</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <span class="group-label">
+                                Choose a card theme *
+                            </span>
+
+                            <div class="theme-grid">
+                                <label class="theme-option">
+                                    <input
+                                        type="radio"
+                                        name="theme"
+                                        value="blue"
+                                        checked
+                                    >
+
+                                    <span class="theme-label blue">
+                                        Ocean Blue
+                                    </span>
+                                </label>
+
+                                <label class="theme-option">
+                                    <input
+                                        type="radio"
+                                        name="theme"
+                                        value="green"
+                                    >
+
+                                    <span class="theme-label green">
+                                        Growth Green
+                                    </span>
+                                </label>
+
+                                <label class="theme-option">
+                                    <input
+                                        type="radio"
+                                        name="theme"
+                                        value="purple"
+                                    >
+
+                                    <span class="theme-label purple">
+                                        Creative Purple
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <span class="section-label">
+                            Step 2
+                        </span>
+
+                        <h3>Your Interests and Strengths</h3>
+
+                        <div class="field-group">
+                            <label for="interests">
+                                List three interests or hobbies *
+                            </label>
+
+                            <input
+                                id="interests"
+                                name="interests"
+                                type="text"
+                                maxlength="120"
+                                placeholder="Example: basketball, drawing, video games"
+                                required
+                            >
+
+                            <p class="field-help">
+                                Separate your interests with commas.
+                            </p>
+                        </div>
+
+                        <div class="field-group">
+                            <span class="group-label">
+                                Choose your math character *
+                            </span>
+
+                            <div class="choice-grid">
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="mathCharacter"
+                                        value="Pattern Finder"
+                                        required
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🔍</span>
+                                        <span class="choice-text">Pattern Finder</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="mathCharacter"
+                                        value="Problem Solver"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">🧩</span>
+                                        <span class="choice-text">Problem Solver</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="mathCharacter"
+                                        value="Creative Thinker"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">💡</span>
+                                        <span class="choice-text">Creative Thinker</span>
+                                    </span>
+                                </label>
+
+                                <label class="choice-option">
+                                    <input
+                                        type="radio"
+                                        name="mathCharacter"
+                                        value="Careful Checker"
+                                    >
+
+                                    <span class="choice-label">
+                                        <span class="choice-emoji">✅</span>
+                                        <span class="choice-text">Careful Checker</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="strength">
+                                One strength you bring to class *
+                            </label>
+
+                            <input
+                                id="strength"
+                                name="strength"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Example: I keep trying when work is difficult"
+                                required
+                            >
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <span class="section-label">
+                            Step 3
+                        </span>
+
+                        <h3>Your Math Confidence</h3>
+
+                        <div class="field-group">
+                            <span class="group-label">
+                                How confident do you feel about math right now? *
+                            </span>
+
+                            <div class="confidence-scale">
+                                <label class="confidence-option">
+                                    <input
+                                        type="radio"
+                                        name="confidence"
+                                        value="1"
+                                        required
+                                    >
+
+                                    <span class="confidence-label level-1">
+                                        <span class="confidence-number">1</span>
+                                        <span class="confidence-text">
+                                            I need support getting started
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="confidence-option">
+                                    <input
+                                        type="radio"
+                                        name="confidence"
+                                        value="2"
+                                    >
+
+                                    <span class="confidence-label level-2">
+                                        <span class="confidence-number">2</span>
+                                        <span class="confidence-text">
+                                            I am building confidence
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="confidence-option">
+                                    <input
+                                        type="radio"
+                                        name="confidence"
+                                        value="3"
+                                    >
+
+                                    <span class="confidence-label level-3">
+                                        <span class="confidence-number">3</span>
+                                        <span class="confidence-text">
+                                            I feel ready for most challenges
+                                        </span>
+                                    </span>
+                                </label>
+
+                                <label class="confidence-option">
+                                    <input
+                                        type="radio"
+                                        name="confidence"
+                                        value="4"
+                                    >
+
+                                    <span class="confidence-label level-4">
+                                        <span class="confidence-number">4</span>
+                                        <span class="confidence-text">
+                                            I feel highly confident
+                                        </span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="goal">
+                                One goal for this course *
+                            </label>
+
+                            <textarea
+                                id="goal"
+                                name="goal"
+                                maxlength="220"
+                                placeholder="Example: I want to explain my reasoning clearly and improve my confidence with equations."
+                                required
+                            ></textarea>
+
+                            <span
+                                class="character-count"
+                                id="goalCount"
+                            >
+                                0 / 220
+                            </span>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <span class="section-label">
+                            Step 4
+                        </span>
+
+                        <h3>How You Learn Best</h3>
+
+                        <div class="field-group">
+                            <span class="group-label">
+                                What helps you learn? Select all that apply. *
+                            </span>
+
+                            <div class="support-options">
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Worked examples"
+                                    >
+
+                                    <span>
+                                        Worked examples that show each step
+                                    </span>
+                                </label>
+
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Video explanations"
+                                    >
+
+                                    <span>
+                                        Video explanations I can pause and replay
+                                    </span>
+                                </label>
+
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Written directions"
+                                    >
+
+                                    <span>
+                                        Clear written directions and checklists
+                                    </span>
+                                </label>
+
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Extra practice"
+                                    >
+
+                                    <span>
+                                        Extra practice with feedback
+                                    </span>
+                                </label>
+
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Teacher check-ins"
+                                    >
+
+                                    <span>
+                                        Live Teacher Check-Ins
+                                    </span>
+                                </label>
+
+                                <label class="support-option">
+                                    <input
+                                        type="checkbox"
+                                        name="learningSupport"
+                                        value="Quiet work time"
+                                    >
+
+                                    <span>
+                                        Quiet time to work independently
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="teacherNote">
+                                Something helpful for your teacher to know
+                            </label>
+
+                            <textarea
+                                id="teacherNote"
+                                name="teacherNote"
+                                maxlength="220"
+                                placeholder="Optional: Share a school-appropriate preference, concern, or fact that may help your teacher support you."
+                            ></textarea>
+
+                            <span
+                                class="character-count"
+                                id="teacherNoteCount"
+                            >
+                                0 / 220
+                            </span>
+                        </div>
+                    </section>
+
+                    <div class="builder-actions">
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Complete My Profile
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            id="resetButton"
+                            type="button"
+                        >
+                            Start Over
+                        </button>
+                    </div>
+
+                    <p
+                        class="form-message"
+                        id="formMessage"
+                        aria-live="polite"
+                    ></p>
+                </form>
+
+                <aside class="preview-panel">
+                    <div class="preview-heading">
+                        <h2>Live Profile Preview</h2>
+                    </div>
+
+                    <article
+                        class="profile-card"
+                        id="profileCard"
+                    >
+                        <header class="profile-card-header">
+                            <div
+                                class="profile-avatar"
+                                id="previewAvatar"
+                                aria-label="Selected avatar"
+                            >
+                                🙂
+                            </div>
+
+                            <h2
+                                class="profile-name"
+                                id="previewName"
+                            >
+                                Your Name
+                            </h2>
+
+                            <p
+                                class="profile-course"
+                                id="previewCourse"
+                            >
+                                Select Your Course
+                            </p>
+                        </header>
+
+                        <div class="profile-card-body">
+                            <section class="profile-character">
+                                <strong>My Math Character</strong>
+
+                                <span id="previewCharacter">
+                                    Choose a math character
+                                </span>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>My Interests</h3>
+
+                                <div
+                                    class="profile-tags"
+                                    id="previewInterests"
+                                >
+                                    <span class="profile-tag">
+                                        Add your interests
+                                    </span>
+                                </div>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>A Strength I Bring</h3>
+
+                                <p id="previewStrength">
+                                    Add one of your strengths.
+                                </p>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>My Math Confidence</h3>
+
+                                <p id="previewConfidenceText">
+                                    Select your current confidence level.
+                                </p>
+
+                                <div
+                                    class="confidence-meter"
+                                    aria-hidden="true"
+                                >
+                                    <span class="confidence-block"></span>
+                                    <span class="confidence-block"></span>
+                                    <span class="confidence-block"></span>
+                                    <span class="confidence-block"></span>
+                                </div>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>My Course Goal</h3>
+
+                                <p id="previewGoal">
+                                    Add a goal for this course.
+                                </p>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>What Helps Me Learn</h3>
+
+                                <div
+                                    class="profile-tags"
+                                    id="previewSupports"
+                                >
+                                    <span class="profile-tag">
+                                        Select your learning supports
+                                    </span>
+                                </div>
+                            </section>
+
+                            <section class="profile-section">
+                                <h3>Helpful Note for My Teacher</h3>
+
+                                <p id="previewTeacherNote">
+                                    No additional note added.
+                                </p>
+                            </section>
+                        </div>
+                    </article>
+
+                    <div class="preview-actions">
+                        <p>
+                            Complete all required fields to unlock your finished card.
+                        </p>
+
+                        <button
+                            class="print-button"
+                            id="printButton"
+                            type="button"
+                            disabled
+                        >
+                            Print or Save Profile Card
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <section
+                class="completion-banner"
+                id="completionBanner"
+                aria-live="polite"
+            >
+                <h2>Your Math Profile Is Complete!</h2>
+
+                <p>
+                    Review the card one final time. Then print it or choose
+                    <strong>Save as PDF</strong> and upload it to Canvas.
+                </p>
+
+                <span
+                    class="completion-code"
+                    id="completionCode"
+                >
+                    PROFILE-000000
+                </span>
+            </section>
+
+            <section class="canvas-reminder">
+                <h2>Canvas Submission Reminder</h2>
+
+                <p>
+                    Completing this activity does not automatically submit your work.
+                    Use the <strong>Print or Save Profile Card</strong> button,
+                    save the card as a PDF, and upload the saved file to the correct
+                    Canvas assignment.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        "use strict";
+
+        const courseOptions = {
+            algebra1: "Algebra 1",
+            geometry: "Geometry",
+            algebra2: "Algebra 2"
+        };
+
+        const confidenceDescriptions = {
+            1: "I need support getting started.",
+            2: "I am building confidence.",
+            3: "I feel ready for most challenges.",
+            4: "I feel highly confident."
+        };
+
+        const themeOptions = {
+            blue: {
+                accent: "#2f80a8",
+                light: "#f0f7fb"
+            },
+
+            green: {
+                accent: "#2e8b57",
+                light: "#eefaf1"
+            },
+
+            purple: {
+                accent: "#7253a6",
+                light: "#f4f0fb"
+            }
+        };
+
+        const profileForm =
+            document.getElementById("profileForm");
+
+        const studentName =
+            document.getElementById("studentName");
+
+        const courseSelect =
+            document.getElementById("courseSelect");
+
+        const interests =
+            document.getElementById("interests");
+
+        const strength =
+            document.getElementById("strength");
+
+        const goal =
+            document.getElementById("goal");
+
+        const teacherNote =
+            document.getElementById("teacherNote");
+
+        const goalCount =
+            document.getElementById("goalCount");
+
+        const teacherNoteCount =
+            document.getElementById("teacherNoteCount");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+        const resetButton =
+            document.getElementById("resetButton");
+
+        const printButton =
+            document.getElementById("printButton");
+
+        const pageTitle =
+            document.getElementById("pageTitle");
+
+        const profileCard =
+            document.getElementById("profileCard");
+
+        const previewAvatar =
+            document.getElementById("previewAvatar");
+
+        const previewName =
+            document.getElementById("previewName");
+
+        const previewCourse =
+            document.getElementById("previewCourse");
+
+        const previewCharacter =
+            document.getElementById("previewCharacter");
+
+        const previewInterests =
+            document.getElementById("previewInterests");
+
+        const previewStrength =
+            document.getElementById("previewStrength");
+
+        const previewConfidenceText =
+            document.getElementById("previewConfidenceText");
+
+        const confidenceBlocks =
+            Array.from(
+                document.querySelectorAll(".confidence-block")
+            );
+
+        const previewGoal =
+            document.getElementById("previewGoal");
+
+        const previewSupports =
+            document.getElementById("previewSupports");
+
+        const previewTeacherNote =
+            document.getElementById("previewTeacherNote");
+
+        const completionBanner =
+            document.getElementById("completionBanner");
+
+        const completionCode =
+            document.getElementById("completionCode");
+
+        function getCheckedValue(name) {
+            const selected =
+                document.querySelector(
+                    `input[name="${name}"]:checked`
+                );
+
+            return selected
+                ? selected.value
+                : "";
+        }
+
+        function getCheckedSupports() {
+            return Array.from(
+                document.querySelectorAll(
+                    'input[name="learningSupport"]:checked'
+                )
+            ).map((input) => input.value);
+        }
+
+        function createTag(text) {
+            const tag =
+                document.createElement("span");
+
+            tag.className =
+                "profile-tag";
+
+            tag.textContent =
+                text;
+
+            return tag;
+        }
+
+        function renderTags(
+            container,
+            values,
+            fallbackText
+        ) {
+            container.replaceChildren();
+
+            if (!values.length) {
+                container.appendChild(
+                    createTag(fallbackText)
+                );
+
+                return;
+            }
+
+            values.forEach((value) => {
+                container.appendChild(
+                    createTag(value)
+                );
+            });
+        }
+
+        function updateCharacterCount(
+            field,
+            counter
+        ) {
+            counter.textContent =
+                `${field.value.length} / ${field.maxLength}`;
+        }
+
+        function updateTheme() {
+            const selectedTheme =
+                getCheckedValue("theme") ||
+                "blue";
+
+            const theme =
+                themeOptions[selectedTheme];
+
+            profileCard.style.setProperty(
+                "--profile-accent",
+                theme.accent
+            );
+
+            profileCard.style.setProperty(
+                "--profile-light",
+                theme.light
+            );
+        }
+
+        function updatePreview() {
+            const avatar =
+                getCheckedValue("avatar");
+
+            const character =
+                getCheckedValue("mathCharacter");
+
+            const confidence =
+                Number(
+                    getCheckedValue("confidence")
+                );
+
+            const interestList =
+                interests.value
+                    .split(",")
+                    .map((item) => item.trim())
+                    .filter(Boolean)
+                    .slice(0, 6);
+
+            const supportList =
+                getCheckedSupports();
+
+            previewAvatar.textContent =
+                avatar || "🙂";
+
+            previewName.textContent =
+                studentName.value.trim() ||
+                "Your Name";
+
+            previewCourse.textContent =
+                courseSelect.value ||
+                "Select Your Course";
+
+            previewCharacter.textContent =
+                character ||
+                "Choose a math character";
+
+            renderTags(
+                previewInterests,
+                interestList,
+                "Add your interests"
+            );
+
+            previewStrength.textContent =
+                strength.value.trim() ||
+                "Add one of your strengths.";
+
+            previewConfidenceText.textContent =
+                confidenceDescriptions[confidence] ||
+                "Select your current confidence level.";
+
+            confidenceBlocks.forEach(
+                (block, index) => {
+                    block.classList.toggle(
+                        "active",
+                        index < confidence
+                    );
+                }
+            );
+
+            previewGoal.textContent =
+                goal.value.trim() ||
+                "Add a goal for this course.";
+
+            renderTags(
+                previewSupports,
+                supportList,
+                "Select your learning supports"
+            );
+
+            previewTeacherNote.textContent =
+                teacherNote.value.trim() ||
+                "No additional note added.";
+
+            updateTheme();
+            updateCharacterCount(goal, goalCount);
+            updateCharacterCount(
+                teacherNote,
+                teacherNoteCount
+            );
+        }
+
+        function applyCourseFromUrl() {
+            const urlParameters =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+            const requestedCourse =
+                urlParameters
+                    .get("course")
+                    ?.trim()
+                    .toLowerCase();
+
+            const selectedCourse =
+                courseOptions[requestedCourse];
+
+            if (!selectedCourse) {
+                return;
+            }
+
+            courseSelect.value =
+                selectedCourse;
+
+            pageTitle.textContent =
+                `Build Your ${selectedCourse} Profile`;
+
+            document.title =
+                `${selectedCourse}: Build Your Math Profile`;
+        }
+
+        function generateCompletionCode(
+            name,
+            course
+        ) {
+            const date =
+                new Date();
+
+            const dateString =
+                [
+                    date.getFullYear(),
+                    String(
+                        date.getMonth() + 1
+                    ).padStart(2, "0"),
+                    String(
+                        date.getDate()
+                    ).padStart(2, "0")
+                ].join("");
+
+            const source =
+                `${name}|${course}|${dateString}|MATH-PROFILE`;
+
+            let hash = 2166136261;
+
+            for (
+                let index = 0;
+                index < source.length;
+                index += 1
+            ) {
+                hash ^= source.charCodeAt(index);
+
+                hash = Math.imul(
+                    hash,
+                    16777619
+                );
+            }
+
+            const codeBody =
+                (hash >>> 0)
+                    .toString(36)
+                    .toUpperCase()
+                    .padStart(7, "0")
+                    .slice(0, 7);
+
+            return `PROFILE-${codeBody}`;
+        }
+
+        function validateProfile() {
+            const missingFields = [];
+
+            if (!studentName.value.trim()) {
+                missingFields.push({
+                    name: "preferred name",
+                    element: studentName
+                });
+            }
+
+            if (!courseSelect.value) {
+                missingFields.push({
+                    name: "course",
+                    element: courseSelect
+                });
+            }
+
+            if (!getCheckedValue("avatar")) {
+                missingFields.push({
+                    name: "avatar",
+                    element: document.querySelector(
+                        'input[name="avatar"]'
+                    )
+                });
+            }
+
+            if (!interests.value.trim()) {
+                missingFields.push({
+                    name: "interests",
+                    element: interests
+                });
+            }
+
+            if (!getCheckedValue("mathCharacter")) {
+                missingFields.push({
+                    name: "math character",
+                    element: document.querySelector(
+                        'input[name="mathCharacter"]'
+                    )
+                });
+            }
+
+            if (!strength.value.trim()) {
+                missingFields.push({
+                    name: "class strength",
+                    element: strength
+                });
+            }
+
+            if (!getCheckedValue("confidence")) {
+                missingFields.push({
+                    name: "math confidence",
+                    element: document.querySelector(
+                        'input[name="confidence"]'
+                    )
+                });
+            }
+
+            if (!goal.value.trim()) {
+                missingFields.push({
+                    name: "course goal",
+                    element: goal
+                });
+            }
+
+            if (!getCheckedSupports().length) {
+                missingFields.push({
+                    name: "at least one learning support",
+                    element: document.querySelector(
+                        'input[name="learningSupport"]'
+                    )
+                });
+            }
+
+            if (!missingFields.length) {
+                return true;
+            }
+
+            formMessage.textContent =
+                `Complete the following before finishing: ` +
+                `${missingFields.map((item) => item.name).join(", ")}.`;
+
+            formMessage.className =
+                "form-message error";
+
+            missingFields[0].element.focus();
+
+            return false;
+        }
+
+        function completeProfile() {
+            const name =
+                studentName.value.trim();
+
+            const course =
+                courseSelect.value;
+
+            completionCode.textContent =
+                generateCompletionCode(
+                    name,
+                    course
+                );
+
+            completionBanner.classList.add(
+                "visible"
+            );
+
+            printButton.disabled =
+                false;
+
+            formMessage.textContent =
+                "Your profile is complete. Review the preview, then print or save the card.";
+
+            formMessage.className =
+                "form-message success";
+
+            window.setTimeout(() => {
+                completionBanner.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }, 100);
+        }
+
+        function resetProfile() {
+            const urlParameters =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+            const requestedCourse =
+                urlParameters
+                    .get("course")
+                    ?.trim()
+                    .toLowerCase();
+
+            profileForm.reset();
+
+            document.querySelector(
+                'input[name="theme"][value="blue"]'
+            ).checked = true;
+
+            if (courseOptions[requestedCourse]) {
+                courseSelect.value =
+                    courseOptions[requestedCourse];
+            }
+
+            completionBanner.classList.remove(
+                "visible"
+            );
+
+            printButton.disabled =
+                true;
+
+            formMessage.textContent =
+                "";
+
+            formMessage.className =
+                "form-message";
+
+            updatePreview();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        profileForm.addEventListener(
+            "input",
+            () => {
+                updatePreview();
+
+                completionBanner.classList.remove(
+                    "visible"
+                );
+
+                printButton.disabled =
+                    true;
+
+                formMessage.textContent =
+                    "";
+
+                formMessage.className =
+                    "form-message";
+            }
+        );
+
+        profileForm.addEventListener(
+            "change",
+            () => {
+                updatePreview();
+
+                if (courseSelect.value) {
+                    pageTitle.textContent =
+                        `Build Your ${courseSelect.value} Profile`;
+
+                    document.title =
+                        `${courseSelect.value}: Build Your Math Profile`;
+                }
+            }
+        );
+
+        profileForm.addEventListener(
+            "submit",
+            (event) => {
+                event.preventDefault();
+
+                updatePreview();
+
+                if (!validateProfile()) {
+                    return;
+                }
+
+                completeProfile();
+            }
+        );
+
+        resetButton.addEventListener(
+            "click",
+            resetProfile
+        );
+
+        printButton.addEventListener(
+            "click",
+            () => {
+                window.print();
+            }
+        );
+
+        applyCourseFromUrl();
+        updatePreview();
+    </script>
+</body>
+</html>
